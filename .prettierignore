@@ -1,0 +1,7 @@
+dist
+node_modules
+public
+package-lock.json
+src/components/brand/logo-paths.ts
+.claude
+.prerender

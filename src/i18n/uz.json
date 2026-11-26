@@ -1,0 +1,207 @@
+{
+  "meta": {
+    "title": "Iso pit — sport ozuqalari do‘koni, Toshkent",
+    "description": "Protein, kreatin, geyner, BCAA, pre-workout va vitaminlar. Asl mahsulotlar, maqsadga qarab maslahat va Toshkent bo‘ylab yetkazib berish. Sergeli, 3-bekat. Har kuni 10:00–21:30."
+  },
+  "a11y": {
+    "skip": "Asosiy qismga o‘tish",
+    "home": "Iso pit — sahifa boshiga",
+    "openMenu": "Menyuni ochish",
+    "closeMenu": "Menyuni yopish",
+    "menu": "Menyu",
+    "language": "Til",
+    "newTab": "(yangi oynada ochiladi)",
+    "backToTop": "Sahifa boshiga qaytish",
+    "mapTitle": "Iso pit do‘koni xaritada",
+    "mainNav": "Asosiy menyu",
+    "quickActions": "Tezkor bog‘lanish",
+    "logo": "Iso pit logotipi",
+    "langNames": {
+      "uz": "O‘zbekcha",
+      "ru": "Русский"
+    }
+  },
+  "nav": {
+    "about": "Biz haqimizda",
+    "products": "Mahsulotlar",
+    "services": "Xizmatlar",
+    "order": "Buyurtma",
+    "contact": "Manzil",
+    "call": "Qo‘ng‘iroq qilish"
+  },
+  "status": {
+    "open": "Hozir ochiq",
+    "closed": "Hozir yopiq",
+    "untilClose": "{time} gacha",
+    "opensToday": "bugun {time} da ochiladi",
+    "opensTomorrow": "ertaga {time} da ochiladi"
+  },
+  "hero": {
+    "eyebrow": "Sport ozuqalari do‘koni",
+    "place": "Toshkent · Sergeli",
+    "srTitle": "Iso pit — sport ozuqalari",
+    "tagline": "Sport ozuqalari",
+    "slogan": "Natijang uchun to‘g‘ri yoqilg‘i.",
+    "lead": "Protein, kreatin, geyner va boshqa sport ozuqalari — faqat asl mahsulotlar. Nimani va qanday qabul qilishni oddiy tilda tushuntirib beramiz.",
+    "ctaCall": "Qo‘ng‘iroq qilish",
+    "ctaOzon": "Ozon orqali buyurtma",
+    "hours": "Har kuni {open}–{close}",
+    "scroll": "Pastga suring"
+  },
+  "about": {
+    "label": "Biz haqimizda",
+    "titleA": "Mashq — sizdan.",
+    "titleB": "Ozuqa — bizdan.",
+    "p1": "Iso pit — Sergeli tumanidagi sport ozuqalari do‘koni. Zalga endigina yozilganlar uchun ham, yillardan beri shug‘ullanib kelayotganlar va sportchilar uchun ham.",
+    "p2": "Bizda ikkita qoida bor. Birinchisi — faqat asl mahsulot. Ikkinchisi — avval maqsadingizni so‘raymiz, keyin tavsiya beramiz. Shunda pulingizni nimaga sarflayotganingizni aniq bilasiz.",
+    "audienceLabel": "Kimlar uchun",
+    "audience": [
+      {
+        "title": "Boshlovchilar",
+        "text": "Nimadan boshlashni bilmasangiz — eng kerakli narsadan boshlaymiz, ortiqchasiz."
+      },
+      {
+        "title": "Havaskorlar",
+        "text": "Zalga muntazam boradiganlar uchun: massa, quruqlash yoki kuch — maqsadga qarab tanlaymiz."
+      },
+      {
+        "title": "Sportchilar",
+        "text": "Og‘ir mashg‘ulotlar va tiklanish rejangizga mos ozuqa."
+      }
+    ],
+    "principles": ["Faqat asl mahsulotlar", "Maqsadga qarab maslahat", "Tushunarli tilda"]
+  },
+  "products": {
+    "label": "Nima sotamiz",
+    "title": "Har bir maqsad uchun",
+    "note": "Narx va mavjudlikni qo‘ng‘iroq qilib yoki Ozon’da bilib oling.",
+    "whyLabel": "Nima uchun kerak",
+    "disclaimer": "Sport ozuqalari dori vositasi emas. Sog‘lig‘ingizga oid savollar bo‘lsa, shifokor bilan maslahatlashing.",
+    "items": [
+      {
+        "id": "protein",
+        "display": "Protein",
+        "name": "Protein",
+        "text": "Mushaklar tiklanishi va o‘sishi uchun asosiy qurilish materiali. Kundalik ovqatdan yetarli oqsil olish qiyin bo‘lganda qulay yechim.",
+        "tags": ["Tiklanish", "Mushak o‘sishi"]
+      },
+      {
+        "id": "creatine",
+        "display": "Kreatin",
+        "name": "Kreatin",
+        "text": "Kuch va portlovchi harakatlarni qo‘llab-quvvatlaydi. Eng ko‘p o‘rganilgan sport qo‘shimchalaridan biri.",
+        "tags": ["Kuch", "Intensivlik"]
+      },
+      {
+        "id": "gainer",
+        "display": "Geyner",
+        "name": "Geyner",
+        "text": "Vazn yig‘ish qiyin bo‘lganlar uchun uglevod va oqsil aralashmasi. Kunlik kaloriyani oshirishning oson yo‘li.",
+        "tags": ["Vazn yig‘ish", "Energiya"]
+      },
+      {
+        "id": "bcaa",
+        "display": "BCAA",
+        "name": "Aminokislotalar / BCAA",
+        "text": "Uzoq va og‘ir mashg‘ulotlar paytida hamda undan keyin tiklanishni qo‘llab-quvvatlash uchun.",
+        "tags": ["Tiklanish", "Mashg‘ulot paytida"]
+      },
+      {
+        "id": "preworkout",
+        "display": "Pre-workout",
+        "name": "Pre-workout",
+        "text": "Mashg‘ulot oldidan energiya va diqqat uchun. Charchagan kunda ham zalga to‘liq kuch bilan kirishga yordam beradi.",
+        "tags": ["Energiya", "Diqqat"]
+      },
+      {
+        "id": "vitamins",
+        "display": "Vitaminlar",
+        "name": "Vitamin va qo‘shimchalar",
+        "text": "Multivitaminlar, omega-3 va boshqa qo‘shimchalar — faol hayot tarzida organizmga har kungi yordam.",
+        "tags": ["Har kuni", "Faol hayot"]
+      }
+    ]
+  },
+  "services": {
+    "label": "Xizmatlar",
+    "title": "Nega aynan biz",
+    "intro": "Do‘konga kelasizmi, qo‘ng‘iroq qilasizmi yoki Ozon’dan buyurtma berasizmi — o‘zingizga qulay yo‘lni tanlang.",
+    "advice": {
+      "title": "Maqsadga qarab maslahat",
+      "text": "Maqsadingizni ayting — mos ozuqani tanlab, uni qachon va qanday qabul qilishni tushuntirib beramiz.",
+      "goals": ["Massa", "Quruqlash", "Kuch", "Chidamlilik"]
+    },
+    "delivery": {
+      "title": "Butun shahar bo‘ylab yetkazib berish",
+      "text": "Toshkentning istalgan tumaniga. Telefon orqali buyurtma bering — manzilingizga olib boramiz.",
+      "from": "Sergeli",
+      "to": "Toshkent bo‘ylab"
+    },
+    "ozon": {
+      "title": "Ozon orqali onlayn buyurtma",
+      "text": "Do‘konimiz Ozon’da ham bor — tanlang, buyurtma bering va o‘zingizga qulay usulda qabul qiling.",
+      "link": "Ozon’dagi do‘konimiz"
+    },
+    "hours": {
+      "title": "Har kuni ochiqmiz",
+      "text": "Dam olish kunisiz. Ishdan keyin ham, mashg‘ulotdan oldin ham ulgurasiz.",
+      "openLabel": "Ochilamiz",
+      "closeLabel": "Yopilamiz",
+      "days": "kun haftada",
+      "now": "Hozir"
+    }
+  },
+  "order": {
+    "label": "Buyurtma",
+    "title": "Uch qadam — va ozuqa sizda",
+    "steps": [
+      {
+        "title": "Qo‘ng‘iroq qiling yoki Ozon’da tanlang",
+        "text": "Nima kerakligini telefonda ayting yoki Ozon’dagi do‘konimizdan tanlang. Ikkilansangiz — maslahat beramiz."
+      },
+      {
+        "title": "Manzilni ayting",
+        "text": "Qayerga va qachon olib borishni kelishib olamiz."
+      },
+      {
+        "title": "Yetkazib beramiz",
+        "text": "Buyurtmani Toshkent bo‘ylab manzilingizga olib boramiz. Xohlasangiz, do‘kondan o‘zingiz olib ketishingiz mumkin."
+      }
+    ]
+  },
+  "marquee": {
+    "label": "Mahsulot turlari",
+    "primary": ["Protein", "Kreatin", "Geyner", "BCAA", "Pre-workout", "Vitaminlar"],
+    "secondary": [
+      "Asl mahsulotlar",
+      "Har kuni {open}–{close}",
+      "Toshkent bo‘ylab yetkazib berish",
+      "Ozon’da ham bormiz"
+    ],
+    "pause": "Lentani to‘xtatish"
+  },
+  "contact": {
+    "label": "Manzil",
+    "landmark": "Mo‘ljal: {landmark}",
+    "addressLabel": "Manzil",
+    "phonesLabel": "Telefon",
+    "hoursLabel": "Ish vaqti",
+    "hoursValue": "Har kuni {open} – {close}",
+    "deliveryLabel": "Yetkazib berish",
+    "deliveryValue": "Butun shahar bo‘ylab",
+    "onlineLabel": "Onlayn",
+    "directions": "Yo‘nalish olish",
+    "call": "Qo‘ng‘iroq qilish",
+    "mapLoading": "Xarita yuklanmoqda…",
+    "mapOpen": "Google Maps’da ochish"
+  },
+  "footer": {
+    "tagline": "Sport ozuqalari · Toshkent",
+    "rights": "© {year} Iso pit. Barcha huquqlar himoyalangan.",
+    "backToTop": "Yuqoriga"
+  },
+  "mobileBar": {
+    "call": "Qo‘ng‘iroq",
+    "ozon": "Ozon"
+  }
+}

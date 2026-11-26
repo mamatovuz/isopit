@@ -1,0 +1,697 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                       */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-ink: #0a0a0a;
+  --color-coal: #161616;
+  --color-graphite: #1f1f1f;
+  --color-brand: #e30613;
+  /* brighter red for small text on black (WCAG AA ≥ 4.5:1) */
+  --color-brand-bright: #ff3b47;
+  --color-open: #2bd576;
+
+  /* short fallback stacks: every extra family is a system font lookup during layout */
+  --font-display: 'Oswald Variable', sans-serif;
+  --font-sans: 'Manrope Variable', sans-serif;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    background-color: var(--color-ink);
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-white);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-bright);
+    outline-offset: 3px;
+  }
+
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+
+  @media (width < 48rem) {
+    html {
+      scroll-padding-bottom: 5rem; /* the fixed call/Ozon bar */
+    }
+  }
+
+  /* balance only short headings; `pretty` on every paragraph was measurably slow to lay out */
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+html.scroll-locked {
+  overflow: hidden;
+}
+
+/* Film grain over everything — static tile, no animation cost */
+/* Extremely tall viewports (e.g. full-page screenshot tools) skip the grain layer */
+@media (min-height: 2000px) {
+  body::after {
+    display: none;
+  }
+}
+
+/* Phones/tablets: no extra full-screen compositing layer — the grain is painted
+   into the page background instead (pre-dimmed tile, same look). */
+@media (hover: none) {
+  body::after {
+    display: none;
+  }
+  body {
+    background-image: url('/grain-soft.webp');
+    background-size: 64px 64px;
+  }
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.06;
+  /* pre-rendered noise tile — an SVG feTurbulence filter here blocked the main thread */
+  background-image: url('/grain.webp');
+  background-size: 64px 64px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Layout helpers                                                      */
+/* ------------------------------------------------------------------ */
+@utility container-x {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 90rem;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility stack {
+  display: grid;
+  & > * {
+    grid-area: 1 / 1;
+  }
+}
+
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.42);
+}
+
+/* Thin vertical poster grid behind the page */
+.page-rails {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.page-rails > div > span {
+  border-left: 1px solid rgb(255 255 255 / 0.045);
+}
+.page-rails > div > span:last-child,
+.page-rails > div > span:nth-child(2) {
+  border-right: 1px solid rgb(255 255 255 / 0.045);
+}
+@media (width >= 48rem) {
+  .page-rails > div > span:nth-child(2) {
+    border-right: 0;
+  }
+}
+
+/* Split-text masks (extra padding so Cyrillic accents/descenders aren't clipped) */
+.reveal-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.16em 0.05em 0.08em;
+  margin: -0.16em -0.05em -0.08em;
+}
+.reveal-unit {
+  display: inline-block;
+}
+
+/* ------------------------------------------------------------------ */
+/* Buttons                                                             */
+/* ------------------------------------------------------------------ */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.35s var(--ease-expo);
+}
+.btn-sm {
+  min-height: 2.5rem;
+  padding-inline: 1rem;
+  font-size: 0.72rem;
+}
+.btn-md {
+  min-height: 3rem;
+  padding-inline: 1.25rem;
+  font-size: 0.78rem;
+}
+.btn-lg {
+  min-height: 3.5rem;
+  padding-inline: 1.5rem;
+  font-size: 0.82rem;
+}
+.btn-fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(101%);
+  transition: transform 0.5s var(--ease-expo);
+}
+.btn-primary {
+  background: var(--color-brand);
+  color: #fff;
+}
+.btn-primary .btn-fill {
+  background: #fff;
+}
+.btn-outline {
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4);
+}
+.btn-outline .btn-fill {
+  background: #fff;
+}
+.btn-arrow {
+  transition: transform 0.4s var(--ease-expo);
+}
+@media (hover: hover) {
+  .btn:hover .btn-fill {
+    transform: translateY(0);
+  }
+  .btn:hover {
+    color: var(--color-ink);
+  }
+  .btn:hover .btn-arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Navbar                                                              */
+/* ------------------------------------------------------------------ */
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.72);
+  transition: color 0.3s;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.2rem;
+  height: 1px;
+  background: var(--color-brand);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease-expo);
+}
+.nav-link:hover,
+.nav-link[aria-current] {
+  color: #fff;
+}
+.nav-link:hover::after,
+.nav-link[aria-current]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.burger {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgb(255 255 255 / 0.2);
+}
+.burger-line {
+  position: absolute;
+  left: 0.8rem;
+  right: 0.8rem;
+  top: calc(50% - 1px);
+  height: 2px;
+  background: #fff;
+  transition: transform 0.5s var(--ease-expo);
+}
+.burger-line[data-line='1'] {
+  transform: translateY(-4px);
+}
+.burger-line[data-line='2'] {
+  transform: translateY(4px);
+}
+.burger[aria-expanded='true'] .burger-line[data-line='1'] {
+  transform: rotate(45deg);
+}
+.burger[aria-expanded='true'] .burger-line[data-line='2'] {
+  transform: rotate(-45deg);
+}
+
+/* Menu is visible while open even before the animation runtime has loaded */
+#mobile-menu[data-open] {
+  visibility: visible;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 200;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  color: var(--color-ink);
+  font-weight: 700;
+  transform: translateY(-250%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Status dot                                                          */
+/* ------------------------------------------------------------------ */
+.status-dot {
+  position: relative;
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: #6b6b6b;
+}
+.status-dot.is-open {
+  background: var(--color-open);
+}
+.status-dot.is-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-open);
+  animation: ping 2s cubic-bezier(0, 0, 0.2, 1) 2;
+}
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero                                                                */
+/* ------------------------------------------------------------------ */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'meta' 'figure' 'title' 'copy';
+}
+.hero-figure {
+  position: relative;
+  justify-self: center;
+  height: min(40svh, 82vw * 1.14);
+  aspect-ratio: 300 / 342;
+  margin-top: 1.25rem;
+  margin-bottom: -0.5rem;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  font-size: 32vw;
+  padding-bottom: 0.04em;
+}
+.hero-light {
+  position: absolute;
+  pointer-events: none;
+  left: 50%;
+  top: 8%;
+  width: 120vw;
+  height: min(70svh, 40rem);
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgb(227 6 19 / 0.16), transparent 70%);
+}
+@media (width >= 64rem) {
+  .hero-grid {
+    /* capped so absurdly tall viewports don't produce a giant hero */
+    min-height: min(100svh, 70rem);
+    margin-top: -5rem; /* the section already pads for the navbar */
+    padding-top: 5rem;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: 'meta meta' 'copy figure' 'title title';
+    column-gap: 2.5rem;
+  }
+  .hero-grid {
+    /* title size: fits the side column next to it and leaves room above for the figure */
+    --hero-title: min(36svh, 22rem, calc((100vw - 23rem) / 3.1));
+  }
+  .hero-figure {
+    align-self: end;
+    justify-self: end;
+    /* viewport − navbar − meta row − title − breathing room */
+    height: calc(min(100svh, 70rem) - 5rem - 3.5rem - var(--hero-title) * 0.84 - 3rem);
+    max-height: 34rem;
+    min-height: 16rem;
+    margin: 1rem 4% -1.2vw 0;
+  }
+  .hero-title {
+    font-size: var(--hero-title);
+  }
+  .hero-light {
+    left: 72%;
+    top: 4%;
+    width: 70vw;
+    height: min(90svh, 56rem);
+  }
+}
+
+/*
+ * Hero start state for the intro animation, applied by CSS so the first paint
+ * needs no JavaScript work. The intro timeline (built right after first paint)
+ * takes over with identical inline values and then removes [data-intro].
+ * `.js-intro` is set by an inline script in index.html and dropped after 1.5 s,
+ * so on a slow connection the pre-rendered hero shows without waiting for JS.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .js-intro [data-intro='pending'] [data-title-unit],
+  .js-intro [data-intro='pending'] [data-slogan] [data-unit] {
+    transform: translateY(120%);
+  }
+  .js-intro [data-intro='pending'] [data-sil],
+  .js-intro [data-intro='pending'] [data-fade] {
+    opacity: 0;
+  }
+  .js-intro [data-intro='pending'] [data-rule] {
+    transform: scaleX(0);
+  }
+}
+
+.nudge {
+  animation: nudge 1.8s var(--ease-expo) 2;
+}
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Categories (pinned)                                                 */
+/* ------------------------------------------------------------------ */
+.dial {
+  width: min(88vw, 62svh, 44rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+/* until the pinned timeline is set up (or if the animation runtime fails to
+   load) show only the first category instead of all of them stacked */
+[data-stage]:not([data-ready]) :is([data-name], [data-sub], [data-desc]):not(:first-child) {
+  visibility: hidden;
+}
+
+.cat-mask {
+  overflow: hidden;
+  padding-block: 0.12em 0.04em;
+}
+.cat-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  /* fits the longest names on a 360px phone */
+  font-size: min(16vw, calc(92vw / (var(--len) * 0.56)), 26svh, 15rem);
+}
+.counter-mask {
+  height: 1em;
+  overflow: hidden;
+  line-height: 1;
+}
+.counter-line {
+  height: 1em;
+}
+
+/* ------------------------------------------------------------------ */
+/* Cards                                                               */
+/* ------------------------------------------------------------------ */
+.card {
+  background: var(--color-coal);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  transition: border-color 0.4s;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: var(--color-brand);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease-expo);
+}
+@media (hover: hover) {
+  .card:hover {
+    border-color: rgb(255 255 255 / 0.18);
+  }
+  .card:hover::before {
+    transform: scaleX(1);
+  }
+}
+.card-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22rem;
+  height: 22rem;
+  margin: -11rem 0 0 -11rem;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(closest-side, rgb(227 6 19 / 0.2), transparent);
+}
+.stretched-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Order steps                                                         */
+/* ------------------------------------------------------------------ */
+.step-node {
+  transition:
+    background-color 0.4s,
+    border-color 0.4s;
+}
+.step-node.is-active {
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+}
+
+/* ------------------------------------------------------------------ */
+/* Marquee                                                             */
+/* ------------------------------------------------------------------ */
+.marquee-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+  font-size: clamp(2.25rem, 7vw, 5.5rem);
+  white-space: nowrap;
+}
+.marquee-sep {
+  display: inline-block;
+  width: 0.22em;
+  height: 0.22em;
+  margin-inline: 0.45em;
+  transform: rotate(45deg);
+}
+
+/* ------------------------------------------------------------------ */
+/* Contact                                                             */
+/* ------------------------------------------------------------------ */
+.contact-link {
+  background-image: linear-gradient(var(--color-brand), var(--color-brand));
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition:
+    background-size 0.5s var(--ease-expo),
+    color 0.3s;
+}
+.contact-link:hover {
+  background-size: 100% 1px;
+}
+
+.map-embed {
+  filter: invert(0.9) hue-rotate(180deg) saturate(0.45) brightness(0.92) contrast(1.08);
+}
+.crop {
+  position: absolute;
+  z-index: 2;
+  width: 1.25rem;
+  height: 1.25rem;
+  pointer-events: none;
+  border-color: var(--color-brand);
+  border-style: solid;
+  border-width: 0;
+}
+.crop-tl {
+  left: -1px;
+  top: -1px;
+  border-left-width: 2px;
+  border-top-width: 2px;
+}
+.crop-tr {
+  right: -1px;
+  top: -1px;
+  border-right-width: 2px;
+  border-top-width: 2px;
+}
+.crop-bl {
+  left: -1px;
+  bottom: -1px;
+  border-left-width: 2px;
+  border-bottom-width: 2px;
+}
+.crop-br {
+  right: -1px;
+  bottom: -1px;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Footer                                                              */
+/* ------------------------------------------------------------------ */
+.footer-giant {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.78;
+  letter-spacing: -0.01em;
+  font-size: min(31vw, 30rem);
+  white-space: nowrap;
+}
+
+.mobile-bar {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* ------------------------------------------------------------------ */
+/* Custom cursor (desktop mouse only, enabled from JS)                 */
+/* ------------------------------------------------------------------ */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 9999px;
+  background: var(--color-brand);
+}
+.cursor-ring {
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  mix-blend-mode: difference;
+}
+.cursor-ring-inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  transition:
+    transform 0.4s var(--ease-expo),
+    background-color 0.3s;
+}
+.cursor-ring.is-hover .cursor-ring-inner {
+  transform: scale(1.7);
+  background-color: rgb(255 255 255 / 0.12);
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion: keep layout, drop decorative motion                 */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
