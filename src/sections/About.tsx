@@ -28,6 +28,7 @@ export function About() {
         const inner = row.querySelector('[data-wipe-inner]');
         if (!outer || !inner) return;
         const tl = gsap.timeline({
+          defaults: { force3D: true },
           scrollTrigger: { trigger: row, start: 'top 82%', end: 'top 42%', scrub: 0.6 },
         });
         tl.fromTo(outer, { xPercent: -101 }, { xPercent: 0, ease: 'none' }, 0).fromTo(

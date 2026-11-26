@@ -53,7 +53,8 @@ let pumpScheduled = false;
 /** requestIdleCallback with a timeout (setTimeout fallback for Safari). Returns a cancel function. */
 export function scheduleIdle(cb: () => void): () => void {
   if (typeof window.requestIdleCallback === 'function') {
-    const id = window.requestIdleCallback(cb, { timeout: 500 });
+    // generous timeout: prefer real idle time over interrupting an active scroll
+    const id = window.requestIdleCallback(cb, { timeout: 1200 });
     return () => window.cancelIdleCallback(id);
   }
   const id = window.setTimeout(cb, 16);
@@ -121,9 +122,14 @@ export function flushDeferred(): boolean {
 
 let lenis: InstanceType<MotionRuntime['Lenis']> | null = null;
 
-/** Starts Lenis unless the user prefers reduced motion. Returns a cleanup. */
+/**
+ * Starts Lenis on mouse/trackpad devices only (and never for reduced motion).
+ * Lenis listens to touch events with `passive: false`, which would make every
+ * touch scroll on a phone wait for the main thread — native scrolling runs on
+ * the compositor and stays smooth there. Returns a cleanup.
+ */
 export function initSmoothScroll(rt: MotionRuntime): () => void {
-  if (prefersReducedMotion()) return () => undefined;
+  if (prefersReducedMotion() || !window.matchMedia(MQ.finePointer).matches) return () => undefined;
 
   const instance = new rt.Lenis({ lerp: 0.12, smoothWheel: true, autoRaf: false });
   lenis = instance;

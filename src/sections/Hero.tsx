@@ -97,7 +97,7 @@ export function Hero() {
       // peeks out behind the white one like a motion echo.
       gsap
         .timeline({
-          defaults: { ease: 'none' },
+          defaults: { ease: 'none', force3D: true },
           scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: 0.6 },
         })
         .to(q('[data-par="red"]'), { yPercent: -3 }, 0)

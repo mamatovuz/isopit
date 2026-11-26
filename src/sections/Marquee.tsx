@@ -45,12 +45,12 @@ export function Marquee() {
       const a = gsap.fromTo(
         q('[data-track="a"]'),
         { xPercent: 0 },
-        { xPercent: -50, duration: 28, ease: 'none', repeat: -1, paused: true },
+        { xPercent: -50, duration: 28, ease: 'none', repeat: -1, paused: true, force3D: true },
       );
       const b = gsap.fromTo(
         q('[data-track="b"]'),
         { xPercent: -50 },
-        { xPercent: 0, duration: 34, ease: 'none', repeat: -1, paused: true },
+        { xPercent: 0, duration: 34, ease: 'none', repeat: -1, paused: true, force3D: true },
       );
       const tweens = [a, b];
       // leave room to run "backwards" when the user scrolls up

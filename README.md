@@ -49,7 +49,11 @@ Domen ulangandan keyin `src/config/site.ts` dagi **`url`** ni haqiqiy domenga al
 | Saytdagi barcha matnlar (o‘zbekcha / ruscha)                               | `src/i18n/uz.json`, `src/i18n/ru.json`                     |
 | Ranglar, shriftlar, grain, umumiy uslublar                                 | `src/index.css` (`@theme` bloki)                           |
 | Logo                                                                       | `public/logo.png` → keyin `python scripts/brand-assets.py` |
+| “Do‘kondagi mahsulotlar” qatori (nom, hajm, Ozon havolasi)                 | `src/config/products.ts` + rasmlar `public/products/`      |
 
+- **Mahsulot qo‘shish:** rasmni ikki o‘lchamda WebP qiling — `public/products/<id>-400.webp` va
+  `<id>-750.webp` (eni 400 va 750 px, 3:4 yoki 4:5 nisbat) — so‘ng `src/config/products.ts` ga
+  yangi yozuv qo‘shing (`id`, brend, nom, hajm, kategoriya, Ozon havolasi).
 - `uz.json` va `ru.json` bir xil tuzilishda bo‘lishi shart — TypeScript buni build paytida tekshiradi.
 - Matnlardagi `{open}`, `{close}`, `{time}`, `{year}` kabi joylar avtomatik to‘ldiriladi.
 - Logo almashtirilsa, `scripts/brand-assets.py` (Python + Pillow, numpy, contourpy) logodan
@@ -84,6 +88,11 @@ scripts/
   havolalar hamma narsani darhol mount qiladi.
 - Bir martalik paydo bo‘lishlar **IntersectionObserver** bilan (majburiy layout yo‘q); ScrollTrigger
   faqat scroll bilan bog‘liq effektlar uchun (scrub, pin, marquee tezligi).
+- “Nima sotamiz” bo‘limi **CSS `position: sticky`** bilan qotiriladi (GSAP pin emas): bo‘lim
+  birinchi renderdanoq to‘liq balandlikda, shuning uchun skroll paytida sahifa “sakramaydi”.
+- **Lenis faqat sichqoncha/trackpad qurilmalarda** ishlaydi. Telefonda brauzerning o‘z skrolli
+  ishlaydi (compositor’da, asosiy oqim band bo‘lsa ham silliq): Lenis touch hodisalarini
+  `passive: false` bilan tinglagani uchun telefonda skrollni qotirardi.
 - Animatsiyalar faqat `transform` / `opacity` bilan; `prefers-reduced-motion` yoqilsa Lenis, pin,
   marquee va boshqa effektlar o‘chadi, kategoriyalar oddiy ro‘yxat bo‘lib ko‘rinadi.
 - Hero intro’ning boshlang‘ich holati CSS’da (`.js-intro [data-intro]`): JS 1.5 s ichida kelmasa,
@@ -109,8 +118,8 @@ ekrandan pastdagilari `loading="lazy"`):
 1. **Hero** — siluetlar ortida qorong‘i, oq-qora qilingan do‘kon vitrinasi fotosi (past shaffoflik).
 2. **Biz haqimizda** — do‘kon ichi va sotuvchining mijozga maslahat berayotgan kadri
    (manzil “shtampi” yonidagi chap ustun).
-3. **Nima sotamiz** — har bir kategoriya uchun foni olib tashlangan mahsulot qadog‘i (PNG/WebP),
-   katta nom ortida, aylanuvchi “dial” ichida.
+3. **Nima sotamiz** — “Do‘kondagi mahsulotlar” qatorida endi Ozon listinglaridagi haqiqiy rasmlar
+   bor; qo‘shimcha ravishda kategoriya “dial”i ichiga foni olib tashlangan qadoq rasmi qo‘yish mumkin.
 4. **Xizmatlar** — “Yetkazib berish” kartasida kuryer/paket, “Maslahat” kartasida sotuvchi.
 5. **Manzil** — do‘kon kirish qismi va “Golden Life” mo‘ljali (xarita yonida — topishni osonlashtiradi).
 6. **OG rasm** (`public/og-image.jpg`) — Telegram/Instagram’da ulashilganda chiqadigan

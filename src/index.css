@@ -136,7 +136,8 @@ body::after {
 
 /* Thin vertical poster grid behind the page */
 .page-rails {
-  position: fixed;
+  /* absolute (scrolls with the page) rather than fixed: no extra composited layer */
+  position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
@@ -369,8 +370,12 @@ body::after {
   text-transform: uppercase;
   line-height: 0.8;
   letter-spacing: -0.01em;
-  font-size: 32vw;
+  /* "ISO PIT" is ~2.9em wide: never wider than the screen minus the side gutters */
+  font-size: min(32vw, calc((100vw - 2rem) / 2.9), 42svh); /* svh cap: landscape phones */
   padding-bottom: 0.04em;
+}
+.hero-title .reveal-mask {
+  white-space: nowrap; /* letters are inline-blocks — never break inside a word */
 }
 .hero-light {
   position: absolute;
@@ -459,6 +464,19 @@ body::after {
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
 }
+/* Pinned with CSS: the section is as tall as the stage + the scroll distance
+   from the very first render, and the stage sticks to the top inside it. */
+.cat-track {
+  --stage-h: min(100svh, 75rem);
+  --step: min(90svh, 67.5rem); /* scroll distance per category */
+  height: calc(var(--stage-h) + (var(--count) - 1) * var(--step));
+}
+.cat-stage {
+  position: sticky;
+  top: 0;
+  height: var(--stage-h);
+}
+
 /* until the pinned timeline is set up (or if the animation runtime fails to
    load) show only the first category instead of all of them stacked */
 [data-stage]:not([data-ready]) :is([data-name], [data-sub], [data-desc]):not(:first-child) {
@@ -532,6 +550,55 @@ body::after {
   position: absolute;
   inset: 0;
   z-index: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Product shelf (native horizontal scroll-snap row)                   */
+/* ------------------------------------------------------------------ */
+.shelf-row {
+  /* first card lines up with the page container, the row bleeds to the edges */
+  --gutter: max(1rem, calc((100vw - 90rem) / 2 + 1rem));
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(72vw, 19rem);
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  padding: 0 var(--gutter) 1.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-brand) transparent;
+}
+@media (width >= 40rem) {
+  .shelf-row {
+    --gutter: max(1.5rem, calc((100vw - 90rem) / 2 + 1.5rem));
+    grid-auto-columns: min(42vw, 19rem);
+  }
+}
+@media (width >= 64rem) {
+  .shelf-row {
+    --gutter: max(2.5rem, calc((100vw - 90rem) / 2 + 2.5rem));
+    grid-auto-columns: 19rem;
+    gap: 1.25rem;
+  }
+}
+.shelf-card {
+  scroll-snap-align: start;
+}
+.shelf-arrow {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  transition:
+    border-color 0.3s,
+    color 0.3s;
+}
+.shelf-arrow:hover {
+  border-color: var(--color-brand);
+  color: var(--color-brand-bright);
 }
 
 /* ------------------------------------------------------------------ */

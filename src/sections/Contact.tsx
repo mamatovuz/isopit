@@ -102,7 +102,7 @@ export function Contact() {
     >
       <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
-          <SectionLabel index="05">{c.label}</SectionLabel>
+          <SectionLabel index="06">{c.label}</SectionLabel>
           <h2
             id="contact-title"
             className="mt-8 min-w-0 font-display text-[clamp(3.25rem,13vw,8rem)] leading-[0.86] font-bold [overflow-wrap:anywhere] uppercase lg:text-[clamp(3.25rem,9vw,8rem)]"

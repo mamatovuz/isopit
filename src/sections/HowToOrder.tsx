@@ -38,7 +38,7 @@ export function HowToOrder() {
             { strokeDashoffset: 1 },
             { strokeDashoffset: 0, ease: 'none' },
           )
-        : gsap.fromTo(q('[data-vline]'), { scaleY: 0 }, { scaleY: 1, ease: 'none' });
+        : gsap.fromTo(q('[data-vline]'), { scaleY: 0 }, { scaleY: 1, ease: 'none', force3D: true });
       gsap
         .timeline({
           scrollTrigger: {
@@ -82,7 +82,7 @@ export function HowToOrder() {
       <div className="container-x">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-9">
-            <SectionLabel index="04">{t.order.label}</SectionLabel>
+            <SectionLabel index="05">{t.order.label}</SectionLabel>
             <RevealText
               as="h2"
               id="order-title"

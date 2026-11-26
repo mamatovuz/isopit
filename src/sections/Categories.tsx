@@ -106,14 +106,15 @@ function CategoriesPinned() {
       });
 
       const tl = gsap.timeline({
-        defaults: { ease: 'power3.inOut' },
+        defaults: { ease: 'power3.inOut', force3D: true },
+        // The stage is pinned by CSS (position: sticky inside a section that already
+        // has its final height), so creating this never shifts the page. GSAP only
+        // scrubs the content against the section's scroll progress.
         scrollTrigger: {
-          trigger: stage,
+          trigger: el,
           start: 'top top',
-          end: () => `+=${(count - 1) * Math.min(window.innerHeight, 1200) * 0.9}`,
-          pin: true,
+          end: 'bottom bottom',
           scrub: 0.7,
-          anticipatePin: 1,
           invalidateOnRefresh: true,
         },
       });
@@ -147,11 +148,14 @@ function CategoriesPinned() {
   );
 
   return (
-    <section id="products" ref={root} aria-labelledby="products-title" className="relative">
-      <div
-        data-stage
-        className="relative flex h-[min(100svh,75rem)] flex-col overflow-hidden pt-16 md:pt-20"
-      >
+    <section
+      id="products"
+      ref={root}
+      aria-labelledby="products-title"
+      className="cat-track relative"
+      style={{ '--count': count } as CSSProperties}
+    >
+      <div data-stage className="cat-stage flex flex-col overflow-hidden pt-16 md:pt-20">
         <div className="container-x flex min-h-0 flex-1 flex-col pt-5 pb-[5.25rem] md:py-8">
           {/* top bar */}
           <div>

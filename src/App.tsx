@@ -10,6 +10,7 @@ import { About } from './sections/About';
 import { Categories } from './sections/Categories';
 import { Contact } from './sections/Contact';
 import { Footer } from './sections/Footer';
+import { Gallery } from './sections/Gallery';
 import { Hero } from './sections/Hero';
 import { HowToOrder } from './sections/HowToOrder';
 import { Marquee } from './sections/Marquee';
@@ -20,7 +21,7 @@ const INITIAL_HASH =
   typeof window === 'undefined' ? '' : decodeURIComponent(window.location.hash.slice(1));
 
 /** Below-the-fold sections, mounted one per idle callback after the hero has painted. */
-const LATER_SECTIONS = [About, Categories, Services, HowToOrder, Marquee, Contact];
+const LATER_SECTIONS = [About, Categories, Gallery, Services, HowToOrder, Marquee, Contact];
 /** + the footer */
 const TOTAL = LATER_SECTIONS.length + 1;
 

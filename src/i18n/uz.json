@@ -122,6 +122,23 @@
       }
     ]
   },
+  "gallery": {
+    "label": "Javonda",
+    "title": "Do‘kondagi mahsulotlar",
+    "note": "Haqiqiy mahsulotlarimizdan bir qismi. Narx va mavjudlik — Ozon’da yoki telefon orqali.",
+    "view": "Ozon’da ko‘rish",
+    "all": "Barcha mahsulotlar",
+    "allNote": "Ozon’dagi do‘konimizda",
+    "prev": "Oldingi mahsulotlar",
+    "next": "Keyingi mahsulotlar",
+    "list": "Mahsulotlar ro‘yxati",
+    "categories": {
+      "protein": "Protein",
+      "creatine": "Kreatin",
+      "preworkout": "Pre-workout",
+      "vitamins": "Vitaminlar"
+    }
+  },
   "services": {
     "label": "Xizmatlar",
     "title": "Nega aynan biz",
