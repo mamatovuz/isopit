@@ -139,5 +139,8 @@ export default defineConfig({
     target: 'es2022',
     cssMinify: true,
     assetsInlineLimit: 0,
+    // three.js (the 3D product stage) is one ~560 kB chunk (~140 kB gzip), loaded on
+    // demand only when the "Nima sotamiz" section mounts — never on first paint
+    chunkSizeWarningLimit: 600,
   },
 });

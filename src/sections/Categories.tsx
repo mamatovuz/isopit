@@ -1,6 +1,7 @@
-import { useRef, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { SectionLabel } from '../components/SectionLabel';
 import { useMediaQuery } from '../hooks/useMediaQuery';
+import type { ProductStage } from '../lib/product3d';
 import { useI18n } from '../i18n/context';
 import { MQ, pad2, useMotion } from '../lib/animations';
 
@@ -71,6 +72,59 @@ function CategoriesPinned() {
   const items = t.products.items;
   const count = items.length;
   const root = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  /** scroll position in category units, written by the timeline, read by the 3D scene */
+  const progress = useRef({ s: 0 });
+  const [mode3d, setMode3d] = useState<'loading' | 'on' | 'off'>('loading');
+  const idKey = items.map((item) => item.id).join(',');
+
+  // 3D packages: three.js (~140 kB) is only downloaded once the section is about a
+  // screen away, and the scene only renders while the section is on screen.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const el = root.current;
+    if (!canvas || !el) return;
+    let stage: ProductStage | null = null;
+    let cancelled = false;
+    let visible = false;
+    const build = () => {
+      import('../lib/product3d')
+        .then(({ createProductStage }) =>
+          createProductStage(canvas, idKey.split(','), () => progress.current.s, {
+            coarse: window.matchMedia('(pointer: coarse)').matches,
+          }),
+        )
+        .then((created) => {
+          if (cancelled) return created.dispose();
+          stage = created;
+          setMode3d('on');
+          created.setActive(visible);
+        })
+        .catch(() => {
+          if (!cancelled) setMode3d('off'); // no WebGL: big text names instead
+        });
+    };
+    const near = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        near.disconnect();
+        build();
+      },
+      { rootMargin: '100% 0px' },
+    );
+    const io = new IntersectionObserver(([entry]) => {
+      visible = !!entry?.isIntersecting;
+      stage?.setActive(visible);
+    });
+    near.observe(el);
+    io.observe(el);
+    return () => {
+      cancelled = true;
+      near.disconnect();
+      io.disconnect();
+      stage?.dispose();
+    };
+  }, [idKey]);
 
   useMotion(
     ({ gsap }) => {
@@ -95,6 +149,8 @@ function CategoriesPinned() {
       gsap.set(subs.slice(1), { autoAlpha: 0, y: 12 });
       gsap.set(descs.slice(1), { autoAlpha: 0, y: 32 });
       gsap.set(fills.slice(1), { scaleX: 0 });
+      const prog = progress.current;
+      prog.s = 0;
 
       // Entrance when the section arrives. It moves the *wrapper* of the names,
       // never a name itself, so it can't fight the scrubbed timeline below.
@@ -139,7 +195,9 @@ function CategoriesPinned() {
           )
           .to(counter, { yPercent: (-100 / count) * i, duration: 0.6 }, at)
           .to(dial, { rotation: (-360 / count) * i, duration: 0.75 }, at)
-          .fromTo(fills[i], { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'power2.out' }, at);
+          .fromTo(fills[i], { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'power2.out' }, at)
+          // the 3D package spins out and the next one spins in over the same stretch
+          .to(prog, { s: i, duration: 0.85, ease: 'power2.inOut' }, at - 0.05);
       }
       tl.to({}, { duration: 0.3 });
       return () => stage.removeAttribute('data-ready');
@@ -159,13 +217,14 @@ function CategoriesPinned() {
         <div className="container-x flex min-h-0 flex-1 flex-col pt-5 pb-[5.25rem] md:py-8">
           {/* top bar */}
           <div>
-            <div className="flex items-center justify-between gap-6">
+            <div className="flex items-center justify-between gap-4 md:gap-6">
               <SectionLabel index="02">{t.products.label}</SectionLabel>
-              <ol aria-hidden="true" className="flex gap-1.5">
+              {/* hidden on very narrow phones, where it would push the label onto two lines */}
+              <ol aria-hidden="true" className="flex shrink-0 gap-1 max-[24rem]:hidden md:gap-1.5">
                 {items.map((item, i) => (
                   <li
                     key={item.id}
-                    className="relative h-[3px] w-4 overflow-hidden bg-white/15 md:w-10"
+                    className="relative h-[3px] w-3 overflow-hidden bg-white/15 md:w-10"
                   >
                     <span
                       data-seg-fill
@@ -198,12 +257,16 @@ function CategoriesPinned() {
             ))}
           </ul>
 
-          {/* name + dial */}
+          {/* 3D package + dial, with the name small underneath */}
           <div
             aria-hidden="true"
-            className="relative flex min-h-0 flex-1 items-center justify-center"
+            data-3d={mode3d}
+            className="relative flex min-h-0 flex-1 flex-col items-center justify-center"
           >
-            <Dial count={count} />
+            <div className="cat-3d relative min-h-[6rem] w-full flex-1">
+              <Dial count={count} />
+              <canvas ref={canvasRef} className="absolute inset-0 size-full" />
+            </div>
             <div className="relative w-full text-center">
               <div className="cat-mask">
                 <div data-names-enter className="stack">
@@ -219,14 +282,14 @@ function CategoriesPinned() {
                   ))}
                 </div>
               </div>
-              <div className="mt-2 stack md:mt-4">
+              <div className="mt-1 stack md:mt-2">
                 {items.map((item) => (
                   <p
                     key={item.id}
                     data-sub
-                    className="text-xs font-semibold tracking-[0.3em] text-white/70 uppercase md:text-sm"
+                    className="min-h-[1em] text-xs font-semibold tracking-[0.3em] text-white/70 uppercase md:text-sm"
                   >
-                    {item.name}
+                    {item.name !== item.display ? item.name : ''}
                   </p>
                 ))}
               </div>
@@ -234,9 +297,12 @@ function CategoriesPinned() {
           </div>
 
           {/* counter + description */}
-          <div aria-hidden="true" className="grid items-end gap-5 md:grid-cols-12 md:gap-8">
+          <div
+            aria-hidden="true"
+            className="cat-info grid items-end gap-5 md:grid-cols-12 md:gap-8"
+          >
             <div className="flex items-end gap-2 md:col-span-5">
-              <div className="counter-mask font-display text-[clamp(4rem,13vw,9.5rem)] font-bold">
+              <div className="cat-counter counter-mask font-display text-[clamp(3.25rem,11vw,8rem)] font-bold">
                 <div data-counter>
                   {items.map((item, i) => (
                     <div key={item.id} className="counter-line">
@@ -255,10 +321,10 @@ function CategoriesPinned() {
                   <p className="text-xs font-bold tracking-[0.24em] text-brand-bright uppercase">
                     {t.products.whyLabel}
                   </p>
-                  <p className="mt-2 text-[0.95rem]/relaxed text-white/85 md:text-lg/relaxed">
+                  <p className="cat-desc-text mt-2 text-[0.95rem]/relaxed text-white/85 md:text-lg/relaxed">
                     {item.text}
                   </p>
-                  <ul className="mt-3 flex flex-wrap gap-2 md:mt-4">
+                  <ul className="cat-tags mt-3 flex flex-wrap gap-2 md:mt-4">
                     {item.tags.map((tag) => (
                       <li
                         key={tag}
